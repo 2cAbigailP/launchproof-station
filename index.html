@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LaunchProof Station | Pre-Launch Readiness</title>
+  <meta name="description" content="LaunchProof Station checks story, evidence, links, documentation, and safety notes before a project goes public.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar" aria-label="LaunchProof header">
+    <div class="brand-mark" aria-hidden="true">LP</div>
+    <div>
+      <strong>LaunchProof Station</strong>
+      <span>Pre-launch readiness for builders</span>
+    </div>
+    <nav aria-label="Page sections">
+      <a href="#intake">Intake</a>
+      <a href="#checks">Checks</a>
+      <a href="#report">Report</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="intake">
+      <div class="hero-copy">
+        <p class="eyebrow">Build Week productivity prototype</p>
+        <h1>Check the story. Test the evidence. Launch with confidence.</h1>
+        <p class="lede">
+          LaunchProof Station helps builders catch gaps before judges, customers,
+          or stakeholders do. It checks whether the pitch, demo, README, links,
+          tool claims, and safety notes agree with each other before launch.
+        </p>
+        <div class="hero-actions">
+          <button id="runCheckTop" class="primary" type="button">Run Launch Check</button>
+          <button id="loadCleanExample" class="secondary" type="button">Load Clean Example</button>
+        </div>
+      </div>
+
+      <aside class="launch-card" aria-label="Launch status summary">
+        <div class="orbital" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <p class="eyebrow">Current status</p>
+        <h2 id="statusTitle">Ready to inspect</h2>
+        <p id="statusText">Project materials are loaded. Run the Launch Check to find proof gaps.</p>
+        <div id="statusSeal" class="status-seal pending">Launch Pending</div>
+      </aside>
+    </section>
+
+    <section class="workflow" aria-label="LaunchProof workflow">
+      <article>
+        <span>01</span>
+        <h2>Gather materials.</h2>
+        <p>Project name, pitch, repository, video, README notes, tools, and safety language.</p>
+      </article>
+      <article>
+        <span>02</span>
+        <h2>Find proof gaps.</h2>
+        <p>LaunchProof checks whether claims are supported by demo, README, or artifact evidence.</p>
+      </article>
+      <article>
+        <span>03</span>
+        <h2>Prepare to launch.</h2>
+        <p>The final report shows what is ready, what needs polish, and what must be fixed.</p>
+      </article>
+    </section>
+
+    <section class="workbench">
+      <div class="panel">
+        <div class="section-heading">
+          <p class="eyebrow">Project snapshot</p>
+          <h2>What is being prepared?</h2>
+        </div>
+
+        <label for="projectName">Project name</label>
+        <input id="projectName" type="text" value="CivicSpark Planner">
+
+        <label for="pitch">Elevator pitch</label>
+        <textarea id="pitch" rows="4">CivicSpark Planner helps a neighborhood volunteer team turn scattered event ideas into a clear launch plan, task checklist, and public-ready project brief.</textarea>
+
+        <div class="two-col">
+          <div>
+            <label for="repoLink">Repository link</label>
+            <input id="repoLink" type="url" value="https://github.com/example/civicspark-planner">
+          </div>
+          <div>
+            <label for="demoLink">Demo video link</label>
+            <input id="demoLink" type="url" value="">
+          </div>
+        </div>
+
+        <label for="readmeSummary">README / setup summary</label>
+        <textarea id="readmeSummary" rows="5">README explains the project purpose, local setup, Codex role, and sample-data boundary. It still needs a clearer model contribution note before submission.</textarea>
+
+        <label for="builtWith">Built with</label>
+        <input id="builtWith" type="text" value="HTML, CSS, JavaScript, GPT-5.6, Codex, OpenAI">
+
+        <label for="safetyNote">Safety / privacy note</label>
+        <textarea id="safetyNote" rows="4">Sample data only. No accounts, no private storage, and no personal data collection. Human review is recommended before public launch.</textarea>
+
+        <label for="claimEvidence">Claim / evidence alignment</label>
+        <textarea id="claimEvidence" rows="8">Claim: The prototype creates a launch plan from project details.
+Evidence: The demo shows the generated checklist and README explains the workflow.
+
+Claim: GPT-5.6 helped define the readiness criteria.
+Evidence: README explains how GPT-5.6 shaped the project concept, scoring logic, safety boundaries, and launch-readiness language.
+
+Claim: This tool guarantees eligibility.
+Evidence: None.</textarea>
+
+        <div class="hero-actions">
+          <button id="runCheck" class="primary" type="button">Run Launch Check</button>
+          <button id="resetSample" class="secondary" type="button">Reset Sample</button>
+        </div>
+      </div>
+
+      <div class="panel check-panel" id="checks">
+        <div class="section-heading">
+          <p class="eyebrow">Readiness checks</p>
+          <h2>What LaunchProof inspects</h2>
+        </div>
+        <ul class="check-list" id="checkList" aria-live="polite">
+          <li><strong>Repo:</strong> waiting for launch check.</li>
+          <li><strong>Demo:</strong> waiting for launch check.</li>
+          <li><strong>README:</strong> waiting for launch check.</li>
+          <li><strong>Claims:</strong> waiting for launch check.</li>
+          <li><strong>Safety:</strong> waiting for launch check.</li>
+        </ul>
+        <div class="mini-dashboard">
+          <div>
+            <span id="clarityScore">--</span>
+            <small>Judge clarity score</small>
+          </div>
+          <div>
+            <span id="gapCount">--</span>
+            <small>Proof gaps</small>
+          </div>
+          <div>
+            <span id="fixCount">--</span>
+            <small>Suggested fixes</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="report-section" id="report">
+      <div class="section-heading">
+        <p class="eyebrow">LaunchProof Report</p>
+        <h2>Pitch says it. Demo shows it. README explains it. Evidence supports it.</h2>
+      </div>
+
+      <div class="report-grid">
+        <article class="report-card">
+          <h3>Readiness status</h3>
+          <p id="readinessStatus">Run the check to generate a launch readiness status.</p>
+        </article>
+        <article class="report-card">
+          <h3>Proof gaps</h3>
+          <ul id="proofGaps">
+            <li>No report yet.</li>
+          </ul>
+        </article>
+        <article class="report-card">
+          <h3>Suggested fixes</h3>
+          <ul id="suggestedFixes">
+            <li>No report yet.</li>
+          </ul>
+        </article>
+        <article class="report-card">
+          <h3>Final submit checklist</h3>
+          <ul id="submitChecklist">
+            <li>Repo link confirmed</li>
+            <li>Demo video under the required limit</li>
+            <li>README includes setup and AI contribution notes</li>
+            <li>Safety/privacy note included</li>
+            <li>Human review completed</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="truth-band">
+        <strong>Reality boundary:</strong>
+        This prototype is a readiness helper, not an official eligibility checker
+        and not a guarantee of winning. It uses sample data only and stores no
+        project materials.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>LaunchProof Station - Build Week prototype. Check the story. Test the evidence. Launch with confidence.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
