@@ -17,7 +17,7 @@ const cleanExample = {
   projectName: "LaunchProof Station",
   pitch:
     "LaunchProof Station helps builders prepare public releases by checking story clarity, evidence alignment, demo links, README setup notes, AI contribution language, and safety boundaries.",
-  repoLink: "https://github.com/example/launchproof-studio",
+  repoLink: "https://github.com/example/launchproof-station",
   demoLink: "https://youtu.be/example",
   readmeSummary:
     "README explains the project purpose, how to open index.html, what GPT-5.6 helped define, what Codex helped build, and the demo-mode reality boundary.",
